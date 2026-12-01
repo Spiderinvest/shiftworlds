@@ -1,0 +1,107 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world_manager.gd" id="2_world"]
+[ext_resource type="Script" path="res://scripts/audio_manager.gd" id="3_audio"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/shard.tscn" id="5_shard"]
+[ext_resource type="PackedScene" path="res://scenes/chaser.tscn" id="6_chaser"]
+[ext_resource type="PackedScene" path="res://scenes/rift_gate.tscn" id="7_gate"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://scenes/touch_controls.tscn" id="9_touch"]
+[ext_resource type="PackedScene" path="res://scenes/moving_platform.tscn" id="10_platform"]
+
+[node name="Main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_main")
+
+[node name="Audio" type="Node" parent="."]
+script = ExtResource("3_audio")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="World"]
+z_index = -3
+mouse_filter = 2
+size = Vector2(960, 540)
+color = Color(0.31, 0.69, 0.91, 1)
+
+[node name="OverworldLayer" type="TileMapLayer" parent="World"]
+
+[node name="UnderworldLayer" type="TileMapLayer" parent="World"]
+z_index = -1
+
+[node name="VoidLayer" type="TileMapLayer" parent="World"]
+z_index = -2
+
+[node name="WorldManager" type="Node2D" parent="World"]
+script = ExtResource("2_world")
+level_index = 6
+
+[node name="Shards" type="Node2D" parent="World"]
+
+[node name="ShardOverworldA" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(176, 400)
+world = "overworld"
+
+[node name="ShardOverworldB" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(624, 368)
+world = "overworld"
+
+[node name="ShardOverworldC" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(912, 400)
+world = "overworld"
+
+[node name="ShardUnderworldA" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(272, 400)
+world = "underworld"
+
+[node name="ShardUnderworldB" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(784, 400)
+world = "underworld"
+
+[node name="ShardUnderworldC" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(912, 400)
+world = "underworld"
+
+[node name="ShardVoidA" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(336, 400)
+world = "void"
+
+[node name="ShardVoidB" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(464, 336)
+world = "void"
+
+[node name="ShardVoidC" parent="World/Shards" instance=ExtResource("5_shard")]
+position = Vector2(592, 336)
+world = "void"
+
+[node name="Chasers" type="Node2D" parent="World"]
+
+[node name="RegularChaser" parent="World/Chasers" instance=ExtResource("6_chaser")]
+position = Vector2(336, 432)
+player_path = "../../Player"
+
+[node name="RegularChaser2" parent="World/Chasers" instance=ExtResource("6_chaser")]
+position = Vector2(656, 432)
+player_path = "../../Player"
+
+[node name="Platforms" type="Node2D" parent="World"]
+
+[node name="OverworldPlatform" parent="World/Platforms" instance=ExtResource("10_platform")]
+position = Vector2(496, 400)
+platform_world = "overworld"
+waypoints = [Vector2(15, 12), Vector2(20, 12)]
+speed = 40.0
+wait_time = 0.5
+
+[node name="Gates" type="Node2D" parent="World"]
+
+[node name="Gate" parent="World" instance=ExtResource("7_gate")]
+position = Vector2(912, 432)
+
+[node name="Player" parent="World" instance=ExtResource("4_player")]
+position = Vector2(80, 432)
+
+[node name="UI" parent="." instance=ExtResource("8_hud")]
+
+[node name="TouchControls" parent="." instance=ExtResource("9_touch")]

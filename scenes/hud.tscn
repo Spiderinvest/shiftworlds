@@ -1,0 +1,1046 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://d3cujx0pgejt1" path="res://art/ui-forgegui/title-screen-kit-v2.png" id="2_titleart"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12, 0.1, 0.18, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.847, 0.302, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_hover"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+bg_color = Color(0.26, 0.2, 0.34, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.94, 0.72, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill_disabled"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16, 0.15, 0.2, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.44, 0.5, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.78, 0.2, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.96, 0.72, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.35, 0.18, 0.02, 0.55)
+shadow_size = 6
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_play_hover"]
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.88, 0.34, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 0.86, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.35, 0.18, 0.02, 0.55)
+shadow_size = 6
+shadow_offset = Vector2(0, 5)
+
+[node name="HUD" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_hud")
+
+[node name="PlayBar" type="Control" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="ShardLabel" type="Label" parent="PlayBar"]
+offset_left = 24.0
+offset_top = 12.0
+offset_right = 320.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "SHARDS  0 / 3"
+
+[node name="MeterBack" type="ColorRect" parent="PlayBar"]
+offset_left = 360.0
+offset_top = 16.0
+offset_right = 600.0
+offset_bottom = 40.0
+color = Color(0.09, 0.08, 0.13, 0.9)
+
+[node name="MeterFill" type="ColorRect" parent="PlayBar/MeterBack"]
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 237.0
+offset_bottom = 21.0
+color = Color(1, 0.847, 0.302, 1)
+
+[node name="WorldLabel" type="Label" parent="PlayBar"]
+offset_left = 330.0
+offset_top = 44.0
+offset_right = 630.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 0.847, 0.302, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "OVERWORLD"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="PlayBar"]
+offset_left = 700.0
+offset_top = 8.0
+offset_right = 936.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+text = "0:00.0"
+horizontal_alignment = 2
+
+[node name="HintLabel" type="Label" parent="PlayBar"]
+offset_left = 24.0
+offset_top = 470.0
+offset_right = 936.0
+offset_bottom = 496.0
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 0.8)
+theme_override_font_sizes/font_size = 16
+text = "Z / Up / W  jump        Left / Right  move        SPACE  shift world        M  mute        P  pause"
+horizontal_alignment = 1
+
+[node name="TutorialBanner" type="Control" parent="."]
+visible = false
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="BannerBack" type="ColorRect" parent="TutorialBanner"]
+offset_left = 250.0
+offset_top = 84.0
+offset_right = 710.0
+offset_bottom = 182.0
+color = Color(0.07, 0.05, 0.11, 0.88)
+
+[node name="TutorialArrow" type="Label" parent="TutorialBanner"]
+offset_left = 258.0
+offset_top = 86.0
+offset_right = 306.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 40
+text = ">"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialTitle" type="Label" parent="TutorialBanner"]
+offset_left = 306.0
+offset_top = 86.0
+offset_right = 704.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.08, 0.0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 38
+text = "MOVE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TutorialHint" type="Label" parent="TutorialBanner"]
+offset_left = 258.0
+offset_top = 150.0
+offset_right = 710.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0.94, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 17
+text = "Reach the glowing marker."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkipButton" type="Button" parent="TutorialBanner"]
+visible = false
+offset_left = 620.0
+offset_top = 186.0
+offset_right = 712.0
+offset_bottom = 214.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 0.85)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+text = "SKIP"
+
+[node name="ToastLabel" type="Label" parent="."]
+visible = false
+offset_top = 196.0
+offset_right = 960.0
+offset_bottom = 254.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 42
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleScreen" type="Control" parent="."]
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="TitleArt" type="TextureRect" parent="TitleScreen"]
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("2_titleart")
+stretch_mode = 0
+
+[node name="Backdrop" type="ColorRect" parent="TitleScreen"]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.06, 0.05, 0.1, 0.95)
+
+[node name="TitleLabel" type="Label" parent="TitleScreen"]
+offset_top = 70.0
+offset_right = 960.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.1, 0.02, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 72
+text = "SHIFTWORLDS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TaglineLabel" type="Label" parent="TitleScreen"]
+offset_top = 164.0
+offset_right = 960.0
+offset_bottom = 196.0
+theme_override_colors/font_color = Color(0.68, 0.48, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "One button flips the world."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="Button" parent="TitleScreen"]
+offset_left = 360.0
+offset_top = 206.0
+offset_right = 600.0
+offset_bottom = 272.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.16, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_play")
+theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_play_hover")
+text = "PLAY"
+
+[node name="BestLabel" type="Label" parent="TitleScreen"]
+offset_top = 280.0
+offset_right = 960.0
+offset_bottom = 306.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "NO RUNS YET"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelSelect" type="Control" parent="TitleScreen"]
+offset_left = 120.0
+offset_top = 308.0
+offset_right = 840.0
+offset_bottom = 464.0
+
+[node name="LevelButton_1" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 138.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 1"
+
+[node name="LevelInfo_1" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 2.0
+offset_top = 32.0
+offset_right = 146.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "NO RUNS YET"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_2" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 154.0
+offset_top = 0.0
+offset_right = 282.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 2"
+
+[node name="LevelInfo_2" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 146.0
+offset_top = 32.0
+offset_right = 290.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_3" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 298.0
+offset_top = 0.0
+offset_right = 426.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 3"
+
+[node name="LevelInfo_3" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 290.0
+offset_top = 32.0
+offset_right = 434.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_4" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 442.0
+offset_top = 0.0
+offset_right = 570.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 4"
+
+[node name="LevelInfo_4" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 434.0
+offset_top = 32.0
+offset_right = 578.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_5" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 586.0
+offset_top = 0.0
+offset_right = 714.0
+offset_bottom = 30.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 5"
+
+[node name="LevelInfo_5" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 578.0
+offset_top = 32.0
+offset_right = 720.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_6" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 10.0
+offset_top = 52.0
+offset_right = 138.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 6"
+
+[node name="LevelInfo_6" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 2.0
+offset_top = 84.0
+offset_right = 146.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_7" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 154.0
+offset_top = 52.0
+offset_right = 282.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 7"
+
+[node name="LevelInfo_7" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 146.0
+offset_top = 84.0
+offset_right = 290.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_8" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 298.0
+offset_top = 52.0
+offset_right = 426.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 8"
+
+[node name="LevelInfo_8" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 290.0
+offset_top = 84.0
+offset_right = 434.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_9" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 442.0
+offset_top = 52.0
+offset_right = 570.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 9"
+
+[node name="LevelInfo_9" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 434.0
+offset_top = 84.0
+offset_right = 578.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_10" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 586.0
+offset_top = 52.0
+offset_right = 714.0
+offset_bottom = 82.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 10"
+
+[node name="LevelInfo_10" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 578.0
+offset_top = 84.0
+offset_right = 720.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_11" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 10.0
+offset_top = 104.0
+offset_right = 138.0
+offset_bottom = 134.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 11"
+
+[node name="LevelInfo_11" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 2.0
+offset_top = 136.0
+offset_right = 146.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_12" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 154.0
+offset_top = 104.0
+offset_right = 282.0
+offset_bottom = 134.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 12"
+
+[node name="LevelInfo_12" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 146.0
+offset_top = 136.0
+offset_right = 290.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_13" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 298.0
+offset_top = 104.0
+offset_right = 426.0
+offset_bottom = 134.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 13"
+
+[node name="LevelInfo_13" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 290.0
+offset_top = 136.0
+offset_right = 434.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_14" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 442.0
+offset_top = 104.0
+offset_right = 570.0
+offset_bottom = 134.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 14"
+
+[node name="LevelInfo_14" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 434.0
+offset_top = 136.0
+offset_right = 578.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="LevelButton_15" type="Button" parent="TitleScreen/LevelSelect"]
+offset_left = 586.0
+offset_top = 104.0
+offset_right = 714.0
+offset_bottom = 134.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_disabled_color = Color(0.55, 0.54, 0.6, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_pill_disabled")
+text = "Level 15"
+
+[node name="LevelInfo_15" type="Label" parent="TitleScreen/LevelSelect"]
+offset_left = 578.0
+offset_top = 136.0
+offset_right = 720.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "LOCKED"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="MissionLine_1" type="Label" parent="TitleScreen"]
+offset_left = 120.0
+offset_top = 466.0
+offset_right = 480.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Shadow Collector — --"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionLine_2" type="Label" parent="TitleScreen"]
+offset_left = 120.0
+offset_top = 482.0
+offset_right = 480.0
+offset_bottom = 499.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Clean Run — --"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionLine_3" type="Label" parent="TitleScreen"]
+offset_left = 120.0
+offset_top = 498.0
+offset_right = 480.0
+offset_bottom = 515.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Beat the Clock — --"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionLine_4" type="Label" parent="TitleScreen"]
+offset_left = 480.0
+offset_top = 466.0
+offset_right = 840.0
+offset_bottom = 483.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Void Walker — --"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionLine_5" type="Label" parent="TitleScreen"]
+offset_left = 480.0
+offset_top = 482.0
+offset_right = 840.0
+offset_bottom = 499.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Deathless Gate — --"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MissionLine_6" type="Label" parent="TitleScreen"]
+offset_left = 480.0
+offset_top = 498.0
+offset_right = 840.0
+offset_bottom = 515.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_colors/font_outline_color = Color(0.08, 0.05, 0.02, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 12
+text = "Gold Rush — --"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FooterLabel" type="Label" parent="TitleScreen"]
+offset_top = 518.0
+offset_right = 960.0
+offset_bottom = 538.0
+theme_override_colors/font_color = Color(0.68, 0.48, 1, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Game Off 2026  -  theme: SHIFT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinScreen" type="Control" parent="."]
+visible = false
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="Backdrop" type="ColorRect" parent="WinScreen"]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.08, 0.05, 0.03, 0.93)
+
+[node name="WinLabel" type="Label" parent="WinScreen"]
+offset_top = 78.0
+offset_right = 960.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.1, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 54
+text = "LEVEL CLEARED!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinTimeLabel" type="Label" parent="WinScreen"]
+offset_top = 166.0
+offset_right = 960.0
+offset_bottom = 194.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "TIME  0.0s   (PAR  60.0s)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinStatsLabel" type="Label" parent="WinScreen"]
+offset_top = 196.0
+offset_right = 960.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.94, 0.9, 0.98, 1)
+theme_override_font_sizes/font_size = 22
+text = "SHARDS  0 / 3          DEATHS  0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinBestLabel" type="Label" parent="WinScreen"]
+offset_top = 230.0
+offset_right = 960.0
+offset_bottom = 256.0
+theme_override_colors/font_color = Color(0.68, 0.48, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "BEST  --"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinRankLabel" type="Label" parent="WinScreen"]
+offset_top = 258.0
+offset_right = 960.0
+offset_bottom = 284.0
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.1, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "RANK: BRONZE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinNewBestLabel" type="Label" parent="WinScreen"]
+offset_top = 286.0
+offset_right = 960.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.1, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 18
+text = "NEW BEST RANK!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="WinScreen"]
+offset_left = 330.0
+offset_top = 330.0
+offset_right = 470.0
+offset_bottom = 380.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.16, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_play")
+theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_play_hover")
+text = "REPLAY"
+
+[node name="NextButton" type="Button" parent="WinScreen"]
+offset_left = 510.0
+offset_top = 330.0
+offset_right = 650.0
+offset_bottom = 380.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+text = "NEXT"
+
+[node name="NextNoteLabel" type="Label" parent="WinScreen"]
+visible = false
+offset_top = 392.0
+offset_right = 960.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(0.68, 0.48, 1, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MuteButton" type="Button" parent="."]
+offset_left = 846.0
+offset_top = 52.0
+offset_right = 936.0
+offset_bottom = 84.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+text = "MUTE"
+
+[node name="PauseButton" type="Button" parent="."]
+offset_left = 742.0
+offset_top = 52.0
+offset_right = 836.0
+offset_bottom = 84.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+text = "PAUSE"
+
+[node name="PauseLabel" type="Label" parent="."]
+visible = false
+offset_top = 236.0
+offset_right = 960.0
+offset_bottom = 300.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseScreen" type="Control" parent="."]
+visible = false
+offset_right = 960.0
+offset_bottom = 540.0
+
+[node name="PauseBackdrop" type="ColorRect" parent="PauseScreen"]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.05, 0.04, 0.09, 0.78)
+
+[node name="PauseLabel2" type="Label" parent="PauseScreen"]
+offset_top = 96.0
+offset_right = 960.0
+offset_bottom = 164.0
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.1, 0.02, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseScreen"]
+offset_left = 360.0
+offset_top = 210.0
+offset_right = 600.0
+offset_bottom = 268.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_play")
+theme_override_styles/hover = SubResource("StyleBoxFlat_play_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_play_hover")
+theme_override_colors/font_color = Color(0.15, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 26
+text = "RESUME"
+
+[node name="PauseRestartButton" type="Button" parent="PauseScreen"]
+offset_left = 360.0
+offset_top = 286.0
+offset_right = 600.0
+offset_bottom = 330.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "RESTART"
+
+[node name="PauseTitleButton" type="Button" parent="PauseScreen"]
+offset_left = 360.0
+offset_top = 344.0
+offset_right = 600.0
+offset_bottom = 388.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "TITLE"
+
+[node name="PauseMuteButton" type="Button" parent="PauseScreen"]
+offset_left = 360.0
+offset_top = 402.0
+offset_right = 600.0
+offset_bottom = 440.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pill")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pill_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pill_hover")
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 22
+text = "MUTE"
+
+[node name="DeathOverlay" type="Control" parent="."]
+visible = false
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="DeathBackdrop" type="ColorRect" parent="DeathOverlay"]
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0.16, 0.05, 0.2, 0.85)
+
+[node name="DeathLabel" type="Label" parent="DeathOverlay"]
+offset_top = 220.0
+offset_right = 960.0
+offset_bottom = 300.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.02, 0.05, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 44
+text = "FELL!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathSubLabel" type="Label" parent="DeathOverlay"]
+offset_top = 302.0
+offset_right = 960.0
+offset_bottom = 330.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 0.9)
+theme_override_colors/font_outline_color = Color(0.1, 0.02, 0.05, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Respawning at checkpoint..."
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,131 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/touch_controls.gd" id="1_touch"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dark"]
+bg_color = Color(0.1, 0.09, 0.16, 0.55)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85, 0.82, 1, 0.6)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dark_pressed"]
+bg_color = Color(0.3, 0.26, 0.42, 0.85)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.96, 0.85, 0.95)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gold"]
+bg_color = Color(1, 0.78, 0.2, 0.9)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.96, 0.72, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gold_pressed"]
+bg_color = Color(1, 0.92, 0.5, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 0.9, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sky"]
+bg_color = Color(0.35, 0.72, 1, 0.85)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.85, 0.97, 1, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sky_pressed"]
+bg_color = Color(0.6, 0.88, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_touch")
+
+[node name="BtnLeft" type="Button" parent="."]
+offset_left = 28.0
+offset_top = 416.0
+offset_right = 124.0
+offset_bottom = 512.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_dark")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dark_pressed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dark_pressed")
+text = "<"
+
+[node name="BtnRight" type="Button" parent="."]
+offset_left = 140.0
+offset_top = 416.0
+offset_right = 236.0
+offset_bottom = 512.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.95, 0.93, 1, 1)
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("StyleBoxFlat_dark")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dark_pressed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dark_pressed")
+text = ">"
+
+[node name="BtnShift" type="Button" parent="."]
+offset_left = 696.0
+offset_top = 424.0
+offset_right = 812.0
+offset_bottom = 512.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.16, 0.08, 0.02, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_gold")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gold_pressed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gold_pressed")
+text = "SHIFT"
+
+[node name="BtnJump" type="Button" parent="."]
+offset_left = 824.0
+offset_top = 408.0
+offset_right = 940.0
+offset_bottom = 512.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.05, 0.12, 0.2, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_sky")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sky_pressed")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sky_pressed")
+text = "JUMP"
